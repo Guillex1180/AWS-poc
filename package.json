@@ -1,0 +1,1 @@
+{"name":"aws-poc","private":true,"scripts":{"start":"node server.js","test":"node --check server.js && node --check app.js && node --check data.js"}}
