@@ -1,0 +1,45 @@
+{
+  "fecha": "2026-10-15",
+  "moneda": "USD",
+  "vuelos": [
+    {
+      "vuelo": "EN101",
+      "origen": "GUA",
+      "destino": "PTY",
+      "capacidad": 150,
+      "tarifa_promedio": 220,
+      "reservas": [
+        {"pnr": "ABC123", "pax": 2, "clase": "Y", "estado": "confirmado"},
+        {"pnr": "ABC124", "pax": 4, "clase": "Y", "estado": "confirmado"},
+        {"pnr": "ABC125", "pax": 1, "clase": "J", "estado": "confirmado"},
+        {"pnr": "ABC126", "pax": 3, "clase": "Y", "estado": "lista_espera"}
+      ]
+    },
+    {
+      "vuelo": "EN205",
+      "origen": "GUA",
+      "destino": "SJO",
+      "capacidad": 120,
+      "tarifa_promedio": 180,
+      "reservas": [
+        {"pnr": "DEF201", "pax": 6, "clase": "Y", "estado": "confirmado"},
+        {"pnr": "DEF202", "pax": 5, "clase": "Y", "estado": "confirmado"},
+        {"pnr": "DEF203", "pax": 4, "clase": "Y", "estado": "confirmado"}
+      ]
+    },
+    {
+      "vuelo": "EN330",
+      "origen": "PTY",
+      "destino": "BOG",
+      "capacidad": 180,
+      "tarifa_promedio": 260,
+      "reservas": [
+        {"pnr": "GHI301", "pax": 60, "clase": "Y", "estado": "confirmado"},
+        {"pnr": "GHI302", "pax": 55, "clase": "Y", "estado": "confirmado"},
+        {"pnr": "GHI303", "pax": 50, "clase": "Y", "estado": "confirmado"},
+        {"pnr": "GHI304", "pax": 40, "clase": "Y", "estado": "confirmado"},
+        {"pnr": "GHI305", "pax": 20, "clase": "Y", "estado": "lista_espera"}
+      ]
+    }
+  ]
+}

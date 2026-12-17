@@ -1,0 +1,53 @@
+[
+  {
+    "id": 1,
+    "titulo": "Facturación Electrónica para Líneas Aéreas",
+    "fecha": "2026-10-06",
+    "descripcion": "Idea de negocio asociado a facturación electrónica para líneas aéreas.",
+    "tareas_validacion": [
+      {
+        "tarea": "Validar marco legal y regulatorio",
+        "descripcion": "Investigar requisitos de facturación electrónica en los países objetivo (SUNAT, SAT, DIAN, etc.) y si existen regulaciones específicas para el sector aéreo."
+      },
+      {
+        "tarea": "Validar necesidad del mercado",
+        "descripcion": "Analizar qué sistemas de facturación usan actualmente las aerolíneas, qué carencias tienen y qué oportunidades de mejora existen en su proceso de facturación electrónica."
+      }
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": 2,
+    "titulo": "OCR de Facturas con AWS Textract",
+    "fecha": "2026-10-06",
+    "descripcion": "Implementar soluciones de OCR de facturas utilizando AWS Textract para automatizar la extracción de datos.",
+    "tareas_validacion": [
+      {
+        "tarea": "Validar precisión y alcance de AWS Textract",
+        "descripcion": "Probar Textract con muestras de facturas reales (formato, idioma, calidad de imagen) para evaluar precisión en la extracción de campos clave (RUC, monto, fecha, etc.)."
+      },
+      {
+        "tarea": "Validar integración y costos operativos",
+        "descripcion": "Analizar arquitectura de integración (API, S3, Lambda), costos por página de Textract, volúmenes estimados y retorno de inversión frente a captura manual."
+      }
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": 3,
+    "titulo": "Ampliación a Líneas Aéreas Asociadas a RBR",
+    "fecha": "2026-10-06",
+    "descripcion": "Expandir soluciones a líneas aéreas asociadas utilizando la plataforma/sistema RBR.",
+    "tareas_validacion": [
+      {
+        "tarea": "Identificar líneas aéreas vinculadas a RBR y sus necesidades",
+        "descripcion": "Relevar qué aerolíneas están asociadas actualmente a RBR, qué servicios usan y qué necesidades no cubiertas tienen en facturación/procesos."
+      },
+      {
+        "tarea": "Validar capacidad de integración RBR con el sector aéreo",
+        "descripcion": "Analizar si la plataforma RBR soporta los volúmenes, formatos y regulaciones del sector aéreo, y qué adaptaciones serían necesarias."
+      }
+    ],
+    "estado": "pendiente"
+  }
+]

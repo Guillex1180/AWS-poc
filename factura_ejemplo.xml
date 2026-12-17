@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4"
+  Version="4.0" Serie="A" Folio="10237"
+  Fecha="2026-10-05T10:15:00" Moneda="MXN"
+  SubTotal="12000.00" Total="13920.00" MetodoPago="PUE">
+  <cfdi:Emisor Rfc="ENI250101AB1" Nombre="enITma Software S.A. de C.V." />
+  <cfdi:Receptor Rfc="AER260101XY2" Nombre="Aerolínea Demo S.A." UsoCFDI="G03" />
+  <cfdi:Conceptos>
+    <cfdi:Concepto Descripcion="Licencia enITma Financial Trust AI (anual)"
+      Cantidad="1" ValorUnitario="8000.00" Importe="8000.00" />
+    <cfdi:Concepto Descripcion="Implementación Crew Optimization AI"
+      Cantidad="1" ValorUnitario="4000.00" Importe="4000.00" />
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosTrasladados="1920.00" />
+</cfdi:Comprobante>
