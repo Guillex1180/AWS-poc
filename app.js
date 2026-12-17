@@ -14,3 +14,23 @@ $('#balQ').oninput=renderBal;$('#balFilter').onchange=renderBal;renderBal();
 $('#ideaCards').innerHTML=D.ideas.map(i=>`<div class="card"><div class="gold">${esc(i.estado)}</div><h2>${esc(i.titulo)}</h2><p class="muted">${esc(i.descripcion)}</p></div>`).join('');
 $('#ocrDemo').onclick=()=>{$('#ocrOut').textContent='Extracción demo: folio A-10237, total MXN $13,920, confianza 98%. Sin subir archivos ni enviar datos fuera del navegador.'};
 $('#exportFlights').onclick=()=>{const csv='vuelo,origen,destino,ocupacion,pasajeros,ingreso\n'+D.flights.map(f=>[f.vuelo,f.origen,f.destino,f.ocupacion,f.pax,f.ingreso].join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='vuelos.csv';a.click();URL.revokeObjectURL(a.href)};
+const IA2027=[
+['Operaciones','Copiloto de operaciones','Agente que resume disrupciones, propone reasignaciones de flota/tripulación y explica impacto.','Bedrock Agents · EventBridge','Alta'],
+['Operaciones','Predicción de demoras y cancelaciones','Modelo por vuelo con clima, rotación, aeropuerto y mantenimiento para alertar antes.','SageMaker · Forecast','Alta'],
+['Operaciones','Optimización de tripulaciones','Asignación legal y eficiente con fatiga, descansos, bases y contingencias.','Optimization · Step Functions','Alta'],
+['Ingresos','Revenue management dinámico','Precios y disponibilidad por demanda, competencia, eventos y elasticidad.','Forecast · SageMaker','Alta'],
+['Ingresos','Detección de fuga de ingresos','Balanceo inteligente de PNR, pagos, ancillaries y reembolsos anómalos.','Bedrock · Anomaly Detection','Alta'],
+['Cliente','Agente conversacional multilingüe','Atención por voz/chat para cambios, equipaje, reembolsos y estado de vuelo.','Bedrock · Transcribe · Translate','Alta'],
+['Cliente','Reaccommodation inteligente','Reubicación automática de pasajeros con preferencias, conexiones y hoteles.','Agents · Personalize','Media'],
+['Cliente','Experiencia personalizada','Ofertas de asiento, equipaje, lounge y upgrades según contexto y consentimiento.','Personalize · Pinpoint','Media'],
+['Mantenimiento','Mantenimiento predictivo','Sensores y bitácoras para anticipar fallas y planear repuestos.','IoT · SageMaker · Lookout','Alta'],
+['Mantenimiento','Visión para inspección','Rekognition/custom vision para daños, FOD y revisión de cabina.','Rekognition · Edge','Media'],
+['Finanzas','Facturación electrónica global','CFDI y reglas por país, OCR, validación fiscal y conciliación automática.','Textract · Bedrock · Step Functions','Alta'],
+['Finanzas','Tesorería y fraude','Predicción de flujo, chargebacks y patrones fraudulentos en pagos.','Fraud Detector · Forecast','Media'],
+['Seguridad','IA responsable y guardrails','Evaluación, red teaming, PII, auditoría, permisos por herramienta y human-in-the-loop.','Bedrock Guardrails · CloudTrail','Alta'],
+['Seguridad','Ciberseguridad predictiva','Detección de anomalías en APIs, bots de inventario y abuso de promociones.','GuardDuty · WAF · Macie','Alta'],
+['Operaciones','Gemelo digital de aeropuerto','Simulación de puertas, turnaround, equipaje y cuellos de botella.','IoT TwinMaker · SimSpace','Media'],
+['Cliente','Accesibilidad por voz','Navegación hablada de rutas, puertas, cambios y asistencia especial.','Polly · Transcribe','Media']];
+function renderIA(){const f=$('#iaFilter').value;$('#iaCards').innerHTML=IA2027.filter(x=>!f||x[0]===f).map(x=>`<div class="card"><div class="gold">${esc(x[0])} · Prioridad ${esc(x[4])}</div><h2>${esc(x[1])}</h2><p class="muted">${esc(x[2])}</p><span class="badge">${esc(x[3])}</span></div>`).join('')}
+$('#iaFilter').onchange=renderIA;renderIA();
+$('#iaVoice').onclick=()=>{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Roadmap IA 2027 para aviación: copiloto de operaciones, predicción de demoras, revenue dinámico, agente multilingüe, mantenimiento predictivo, facturación global y guardrails de seguridad.');u.lang='es-MX';speechSynthesis.speak(u)};
