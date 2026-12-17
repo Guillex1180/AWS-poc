@@ -43,3 +43,18 @@ fuga:()=>`Fuga potencial total ${money(leakTotal)} en ${leak.length} reservas. P
 acciones:()=>`1) Atender vuelos con riesgo mayor a 80%. 2) Conciliar PNR desbalanceados de mayor importe. 3) Activar alertas EventBridge y revisión humana antes de reembolsos.`};
 document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{$('#copilotAnswer').textContent=answers[b.dataset.ask]()});
 $('#copilotVoice').onclick=()=>{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(answers.acciones());u.lang='es-MX';speechSynthesis.speak(u)};
+const MODULES=[
+['Executive Dashboard','KPIs, alertas e ingresos','Datos POC','Activo demo'],
+['Reservations','PNR, estados y búsqueda','reservations_150','Activo demo'],
+['Ticket Management','Tickets, balanceo y trazabilidad','rbr/rutas','Activo demo'],
+['Passenger Management','Pasajeros demo y contacto','Balanceo','Activo demo'],
+['Flight Operations','Vuelos, rutas y voz','150 vuelos','Activo demo'],
+['Revenue Management','Ocupación, tarifa e ingreso','Forecast demo','Activo demo'],
+['Financial Management','Facturas, impuestos y cobros','CFDI ejemplo','Activo demo'],
+['Reconciliation','Diferencias y colas UBPPMT/DELDEV/SLRCVR','330 registros','Activo demo'],
+['Reports & Analytics','CSV y reportes','Exportación local','Activo demo'],
+['Integrations','AWS Bedrock/Textract/Transcribe/Polly','Sin credenciales','Inventariado'],
+['Audit & Compliance','Guardrails, auditoría y seguridad','Cabeceras + CSP','Activo demo'],
+['Administration','Usuarios y roles demo','Pendiente configurar','Siguiente punto'],
+['Settings','Aerolínea, moneda, idioma y voz','Configuración local','Siguiente punto']];
+$('#moduleCards').innerHTML=MODULES.map(m=>`<div class="card"><div class="gold">${esc(m[3])}</div><h2>${esc(m[0])}</h2><p>${esc(m[1])}</p><p class="muted">Fuente: ${esc(m[2])}</p></div>`).join('');
